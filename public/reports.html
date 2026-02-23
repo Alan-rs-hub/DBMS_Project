@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports Module (Aggregates)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 1rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .stat-box h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">HealthCare+ Reports</a>
+        <div class="nav-links">
+            <a href="admin.html">Admin</a>
+            <a href="reports.html">Reports</a>
+            <a href="index.html">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Hospital Aggregate Statistics</h2>
+        <p>This module demonstrates SQL Aggregate queries (COUNT, AVG, MAX, MIN, SUM) and Cursor execution.</p>
+
+        <div class="grid mb-2">
+            <div class="stat-box">
+                <h3 id="totPatients">0</h3>
+                <p>Total Patients</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="totDoctors">0</h3>
+                <p>Total Doctors</p>
+            </div>
+            <div class="stat-box">
+                <h3>$<span id="avgDocSal">0</span></h3>
+                <p>Average Doctor Salary</p>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="glass-card">
+                <h2>Patients By City (GROUP BY + HAVING)</h2>
+                <table id="cityTable">
+                    <thead>
+                        <tr>
+                            <th>City</th>
+                            <th>Patient Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="glass-card">
+                <h2>PL/pgSQL Cursor Execution Output</h2>
+                <p>Output from row-by-row cursor processing:</p>
+                <div
+                    style="background: #0f172a; padding: 1rem; border-radius: 0.5rem; border: 1px solid var(--glass-border);">
+                    <pre id="cursorOutput"
+                        style="font-family: monospace; white-space: pre-wrap; font-size: 0.9rem;"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadReports() {
+            const res = await fetch('/api/reports');
+            const data = await res.json();
+
+            document.getElementById('totPatients').innerText = data.totalPatients;
+            document.getElementById('totDoctors').innerText = data.totalDoctors;
+            document.getElementById('avgDocSal').innerText = parseInt(data.avgDoctorSalary).toLocaleString();
+
+            const tbody = document.querySelector('#cityTable tbody');
+            data.patientsByCity.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${r.city}</td><td>${r.count}</td>`;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('cursorOutput').innerText = data.cursorReport;
+        }
+
+        loadReports();
+    </script>
+</body>
+
+</html>

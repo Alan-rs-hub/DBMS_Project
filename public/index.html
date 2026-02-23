@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">HealthCare+</a>
+        <div class="nav-links">
+            <a href="index.html">Login</a>
+            <a href="register.html">Register Patient</a>
+        </div>
+    </nav>
+
+    <div class="container grid" style="align-items: center; justify-content: center; height: 80vh;">
+        <div class="glass-card" style="max-width: 400px; width: 100%;">
+            <div class="text-center mb-2">
+                <h2>Welcome Back</h2>
+                <p>Login to access your dashboard</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="role">Select Role</label>
+                    <select id="role" required>
+                        <option value="admin">Administrator (Admin Module)</option>
+                        <option value="user">Patient (User Module)</option>
+                        <option value="reports">Manager (Reports Module)</option>
+                    </select>
+                </div>
+                <!-- Simulating a login without real auth for the mini project -->
+                <div class="form-group">
+                    <label for="username">Username (ID)</label>
+                    <input type="text" id="username" placeholder="Enter ID (e.g., 1 for Patient)" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Any password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const role = document.getElementById('role').value;
+            const userid = document.getElementById('username').value;
+            localStorage.setItem('userid', userid); // Store for queries
+            
+            if (role === 'admin') window.location.href = 'admin.html';
+            else if (role === 'user') window.location.href = 'user.html';
+            else if (role === 'reports') window.location.href = 'reports.html';
+        });
+    </script>
+</body>
+</html>

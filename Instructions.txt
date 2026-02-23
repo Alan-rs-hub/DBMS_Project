@@ -1,0 +1,31 @@
+# Setup and Submission Instructions
+
+## 1. Running the Database
+1. Ensure you have **PostgreSQL** installed.
+2. Open pgAdmin or `psql` terminal.
+3. Create a database named `hospital` (e.g., `CREATE DATABASE hospital;`).
+4. Connect to it, and run the entire contents of `schema.sql`.
+5. *Note*: Take screenshots of the Table Creation output, Data Insertion output, and Query Execution output while running this script.
+
+## 2. Formatting the Report (Hardcopy & Softcopy)
+1. Open Microsoft Word.
+2. Go to Page Layout > Margins > Custom Margins. Set Left to 1.25", Right to 1", Top to 0.75", Bottom to 0.75".
+3. Select All text, set font to **Times New Roman**, size 12. Set Line Spacing to 1.5. Set alignment to **Justified**.
+4. Make all Headings **Bold**. Insert Page Numbers at the bottom.
+5. Copy the content from `Project_Report.md` into Word.
+6. Paste your ER Diagram image where indicated.
+7. Save the Word Document and Export it as PDF.
+
+## 3. Running the Application
+1. Open a terminal in the `DBMS_PROJECT` folder.
+2. If you haven't yet, run: `npm install`
+3. Open `server.js` using a text editor. Update the `password:` field in the `pool` configuration to match your PostgreSQL password!
+4. Run the backend server: `node server.js`
+5. Open your web browser and navigate to: `http://localhost:3000`
+6. Browse through the Login, Admin, User, and Report modules.
+7. **Take screenshots** of the Application UI. Place them in the `SCREENSHOTS` folder and paste them into your MS Word Report.
+
+## 4. Generating the ZIP file
+Once everything is ready and you have added your screenshots:
+1. Open terminal and run: `zip -r Hospital_Project_Source.zip /Users/alan/Documents/DBMS_PROJECT -x "*/node_modules/*"`
+2. This creates the zip file without the massive `node_modules` folder, fulfilling the "Source code (zip folder)" submission requirement.

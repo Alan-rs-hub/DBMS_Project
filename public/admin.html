@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">HealthCare+ Admin</a>
+        <div class="nav-links">
+            <a href="admin.html">Dashboard</a>
+            <a href="reports.html">Reports Modules</a>
+            <a href="index.html">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="glass-card mb-2">
+            <h2>Patient Management (CRUD)</h2>
+            <p>View, update, and remove patients from the system.</p>
+
+            <table id="patientsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>City</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="glass-card" id="editCard" style="display:none; max-width: 600px; margin: 0 auto;">
+            <h2>Edit Patient Contact Info</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" id="editPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Street</label>
+                    <input type="text" id="editStreet">
+                </div>
+                <div class="grid" style="gap: 1rem;">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="editCity">
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <input type="text" id="editState">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit">Update</button>
+                    <button type="button" class="danger"
+                        onclick="document.getElementById('editCard').style.display='none'">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        async function loadPatients() {
+            const res = await fetch('/api/patients');
+            const data = await res.json();
+            const tbody = document.querySelector('#patientsTable tbody');
+            tbody.innerHTML = '';
+
+            data.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${p.patientid}</td>
+                    <td>${p.f_name} ${p.l_name}</td>
+                    <td>${p.age}</td>
+                    <td>${p.city}</td>
+                    <td>${p.phone}</td>
+                    <td>
+                        <button onclick="editPatient(${p.patientid}, '${p.phone}', '${p.street}', '${p.city}', '${p.state}')" style="width:auto; padding:0.4rem 0.8rem; margin-right: 0.5rem; font-size: 0.8rem;">Edit</button>
+                        <button onclick="deletePatient(${p.patientid})" class="danger" style="width:auto; padding:0.4rem 0.8rem; font-size: 0.8rem;">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function editPatient(id, phone, street, city, state) {
+            document.getElementById('editCard').style.display = 'block';
+            document.getElementById('editId').value = id;
+            document.getElementById('editPhone').value = phone;
+            document.getElementById('editStreet').value = street;
+            document.getElementById('editCity').value = city;
+            document.getElementById('editState').value = state;
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        document.getElementById('editForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('editId').value;
+            const data = {
+                phone: document.getElementById('editPhone').value,
+                Street: document.getElementById('editStreet').value,
+                City: document.getElementById('editCity').value,
+                State: document.getElementById('editState').value
+            };
+
+            await fetch(`/api/patients/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            document.getElementById('editCard').style.display = 'none';
+            loadPatients();
+        });
+
+        async function deletePatient(id) {
+            if (confirm("Are you sure? This will delete the patient and cascade delete their appointments!")) {
+                await fetch(`/api/patients/${id}`, { method: 'DELETE' });
+                loadPatients();
+            }
+        }
+
+        loadPatients();
+    </script>
+</body>
+
+</html>

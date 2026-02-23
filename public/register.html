@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Patient</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">HealthCare+</a>
+        <div class="nav-links">
+            <a href="index.html">Login</a>
+            <a href="register.html">Register Patient</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="glass-card" style="max-width: 600px; margin: 0 auto;">
+            <h2 class="text-center">New Patient Registration</h2>
+            <p class="text-center mb-2">Fill the form to register a new patient in the system.</p>
+
+            <form id="registerForm">
+                <div class="grid" style="gap: 1rem;">
+                    <div class="form-group">
+                        <label>Patient ID (Manual for demo)</label>
+                        <input type="number" id="pid" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="age" required>
+                    </div>
+                </div>
+                <div class="grid" style="gap: 1rem;">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="fname" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="lname" required>
+                    </div>
+                </div>
+                <div class="grid" style="gap: 1rem;">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="gender">
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" id="phone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Street Address</label>
+                    <input type="text" id="street">
+                </div>
+                <div class="grid" style="gap: 1rem;">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="city">
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <input type="text" id="state">
+                    </div>
+                </div>
+                <button type="submit">Register Patient</button>
+                <p id="msg" class="text-center mt-2"></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                PatientID: document.getElementById('pid').value,
+                f_name: document.getElementById('fname').value,
+                l_name: document.getElementById('lname').value,
+                age: document.getElementById('age').value,
+                gender: document.getElementById('gender').value,
+                phone: document.getElementById('phone').value,
+                Street: document.getElementById('street').value,
+                City: document.getElementById('city').value,
+                State: document.getElementById('state').value
+            };
+
+            try {
+                const res = await fetch('/api/patients', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) {
+                    document.getElementById('msg').innerText = "Registration Successful!";
+                    document.getElementById('msg').style.color = "var(--success)";
+                    document.getElementById('registerForm').reset();
+                } else {
+                    const err = await res.json();
+                    document.getElementById('msg').innerText = "Error: " + err.error;
+                    document.getElementById('msg').style.color = "var(--danger)";
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+
+</html>
